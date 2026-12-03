@@ -2,11 +2,11 @@
 export const navLinks = [
   {
     name: "AK-962",
-    href: "/collections/ak-962",
+    href: "/ak-962",
   },
   {
     name: "RC CARS",
-    href: "/collections/rc-cars",
+    href: "/rc-cars",
     dropdown: {
       title: "SHOP RC CARS",
       description: "Explore our RC cars collection.",
@@ -60,7 +60,7 @@ export const navLinks = [
   },
   {
     name: "RC PARTS",
-    href: "/collections/rc-parts",
+    href: "/rc-parts",
     dropdown: {
       title: "SHOP RC PARTS",
       description: "Explore RC parts.",
@@ -145,7 +145,7 @@ export const navLinks = [
   },
   {
     name: "VEHICLE SHOWCASE",
-    href: "/pages/vehicle-showcase",
+    href: "/vehicle-showcase",
     dropdown: {
       title: "VEHICLE SHOWCASE",
       description: "Explore our vehicles.",
@@ -222,7 +222,7 @@ export const navLinks = [
   },
   {
     name: "ABOUT",
-    href: "/pages/about-us",
+    href: "/about-page",
     dropdown: {
       title: "ABOUT RLAARLO",
       description: "Learn more about us.",
@@ -257,6 +257,6 @@ export const navLinks = [
   },
   {
     name: "SUPPORT",
-    href: "/pages/support",
+    href: "/contact-us",
   },
 ];

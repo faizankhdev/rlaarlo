@@ -1,4 +1,4 @@
-import { categories } from "@/constant/HomeData";
+import { categories } from "@/constant/Home-Data";
 
 
 

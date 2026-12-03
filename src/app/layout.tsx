@@ -4,7 +4,6 @@ import "./globals.css";
 import Header from "@/components/header/Header";
 import { cn } from "@/components/lib/utils";
 import Footer from "@/components/footer/Footer";
-import FixedSideWidgets from "@/components/home/common/FixedSideWidgets";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -29,7 +28,6 @@ export default function RootLayout({
         <Header/>
         {children}
         <Footer/>
-        <FixedSideWidgets/>
       </body>
     </html>
   );

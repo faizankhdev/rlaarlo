@@ -1,7 +1,9 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Search,
   UserRound,
@@ -11,9 +13,12 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import CartDrawer from "@/components/CartDrawer";
-import { navLinks } from "@/constant/HeaderData";
+import { navLinks } from "@/constant/Header-Data";
 
 export default function Header() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
+
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -45,15 +50,17 @@ export default function Header() {
 
   return (
     <div>
-      <div className="absolute left-0 top-0 z-60 flex min-h-9.25 w-full items-center justify-center bg-[#222222] px-4 text-center text-[12px] font-medium tracking-wider font-sans text-white sm:text-[13px]">
+      <div className="flex min-h-9.25 w-full items-center justify-center bg-[#222222] px-4 text-center text-[12px] font-medium tracking-wider font-sans text-white sm:text-[13px]">
         Free Shipping on All Orders over 200 EXCEPT 1/7th Scale Crawler and HongYan HY6
       </div>
 
       <header
         className={`group/header left-0 z-50 w-full transition-colors duration-300 ${
-          isScrolled
+          !isHomePage
             ? "fixed top-0 bg-white text-black shadow-md"
-            : "absolute top-9.25 bg-transparent text-white hover:bg-white hover:text-black"
+            : isScrolled
+              ? "fixed top-0 bg-white text-black shadow-md"
+              : "absolute top-9.25 bg-transparent text-white hover:bg-white hover:text-black"
         }`}
         onMouseLeave={() => setActiveMenu(null)}
       >
@@ -69,9 +76,11 @@ export default function Header() {
                 src="/images/mainlogo/logo2.webp"
                 alt="Rlaarlo"
                 className={`h-auto w-28.75 object-contain sm:w-35 lg:w-42.5 ${
-                  isScrolled
+                  !isHomePage
                     ? "hidden"
-                    : "group-hover/header:hidden"
+                    : isScrolled
+                      ? "hidden"
+                      : "group-hover/header:hidden"
                 }`}
               />
 
@@ -79,9 +88,11 @@ export default function Header() {
                 src="/images/mainlogo/logo.webp"
                 alt="Rlaarlo"
                 className={`h-auto w-28.75 object-contain sm:w-35 lg:w-42.5 ${
-                  isScrolled
+                  !isHomePage
                     ? "block"
-                    : "hidden group-hover/header:block"
+                    : isScrolled
+                      ? "block"
+                      : "hidden group-hover/header:block"
                 }`}
               />
             </Link>
@@ -158,12 +169,12 @@ export default function Header() {
               activeMenu === "RC CARS"
                 ? "px-30"
                 : activeMenu === "RC PARTS"
-                ? "px-10"
-                : activeMenu === "VEHICLE SHOWCASE"
-                ? "pl-20"
-                : activeMenu === "ABOUT"
-                ? "pl-20"
-                : "px-20"
+                  ? "px-10"
+                  : activeMenu === "VEHICLE SHOWCASE"
+                    ? "pl-20"
+                    : activeMenu === "ABOUT"
+                      ? "pl-20"
+                      : "px-20"
             }`}
           >
             <div className="mx-auto max-w-350 py-8">
@@ -172,8 +183,8 @@ export default function Header() {
                   activeMenu === "RC CARS"
                     ? "gap-20"
                     : activeMenu === "RC PARTS"
-                    ? "gap-8"
-                    : "gap-12"
+                      ? "gap-8"
+                      : "gap-12"
                 }`}
               >
                 <div
@@ -181,10 +192,10 @@ export default function Header() {
                     activeMenu === "RC PARTS"
                       ? "grid grid-cols-9 content-start gap-x-8 gap-y-8"
                       : activeMenu === "VEHICLE SHOWCASE"
-                      ? "grid grid-cols-4 content-start gap-x-12 gap-y-10"
-                      : activeMenu === "ABOUT"
-                      ? "grid w-250 grid-cols-3 content-start gap-x-2 pl-5"
-                      : "flex flex-wrap gap-20"
+                        ? "grid grid-cols-4 content-start gap-x-12 gap-y-10"
+                        : activeMenu === "ABOUT"
+                          ? "grid w-250 grid-cols-3 content-start gap-x-2 pl-5"
+                          : "flex flex-wrap gap-20"
                   }`}
                 >
                   {activeLink.dropdown.sections
@@ -333,62 +344,58 @@ export default function Header() {
                   {activeMenu === link.name &&
                     link.dropdown && (
                       <div className="flex flex-col gap-5 pb-5 pl-3">
-                        {link.dropdown.sections.map(
-                          (section) => (
-                            <div key={section.title}>
-                              <h3 className="mb-3 text-[12px] font-bold tracking-[1.5px]">
-                                {section.title}
-                              </h3>
+                        {link.dropdown.sections.map((section) => (
+                          <div key={section.title}>
+                            <h3 className="mb-3 text-[12px] font-bold tracking-[1.5px]">
+                              {section.title}
+                            </h3>
 
-                              <div className="flex flex-col gap-3">
-                                {section.items.map((item) => (
-                                  <Link
-                                    key={item.name}
-                                    href={item.href}
-                                    onClick={() => {
-                                      setMobileMenuOpen(false);
-                                      setActiveMenu(null);
-                                    }}
-                                    className="w-fit text-[13px] text-[#777777] hover:text-black"
-                                  >
-                                    {item.name}
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-                          )
-                        )}
-
-                        {link.dropdown.images.length > 0 && (
-                          <div className="grid grid-cols-2 gap-4">
-                            {link.dropdown.images.map(
-                              (item) => (
+                            <div className="flex flex-col gap-3">
+                              {section.items.map((item) => (
                                 <Link
                                   key={item.name}
                                   href={item.href}
-                                  onClick={() =>
-                                    setMobileMenuOpen(false)
-                                  }
-                                  className="flex flex-col"
+                                  onClick={() => {
+                                    setMobileMenuOpen(false);
+                                    setActiveMenu(null);
+                                  }}
+                                  className="w-fit text-[13px] text-[#777777] hover:text-black"
                                 >
-                                  <div className="aspect-square overflow-hidden rounded-lg bg-[#eeeeee]">
-                                    <img
-                                      src={item.image}
-                                      alt={item.name}
-                                      className="h-full w-full object-cover"
-                                    />
-                                  </div>
-
-                                  <p className="mt-2 text-[12px] font-bold">
-                                    {item.name}
-                                  </p>
-
-                                  <p className="mt-1 text-[12px] text-[#777777]">
-                                    {item.description}
-                                  </p>
+                                  {item.name}
                                 </Link>
-                              )
-                            )}
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+
+                        {link.dropdown.images.length > 0 && (
+                          <div className="grid grid-cols-2 gap-4">
+                            {link.dropdown.images.map((item) => (
+                              <Link
+                                key={item.name}
+                                href={item.href}
+                                onClick={() =>
+                                  setMobileMenuOpen(false)
+                                }
+                                className="flex flex-col"
+                              >
+                                <div className="aspect-square overflow-hidden rounded-lg bg-[#eeeeee]">
+                                  <img
+                                    src={item.image}
+                                    alt={item.name}
+                                    className="h-full w-full object-cover"
+                                  />
+                                </div>
+
+                                <p className="mt-2 text-[12px] font-bold">
+                                  {item.name}
+                                </p>
+
+                                <p className="mt-1 text-[12px] text-[#777777]">
+                                  {item.description}
+                                </p>
+                              </Link>
+                            ))}
                           </div>
                         )}
                       </div>

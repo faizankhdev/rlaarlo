@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { Search } from "lucide-react";
-import { productSliderData } from "@/constant/HomeData";
+import { productSliderData } from "@/constant/Home-Data";
 
 export default function ProductSlider() {
   const sliderRef = useRef<HTMLDivElement>(null);

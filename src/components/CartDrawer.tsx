@@ -31,7 +31,7 @@ const recommendedProducts = [
   },
   {
     name: "1/8 4WD Brushless RTR Buggy Dragon Scale Knight",
-    image: "/images/homepageimages/image3.webp",
+    image: "/images/drawerimages/image3.webp",
     price: "499.99",
     oldPrice: "549.99",
   },
