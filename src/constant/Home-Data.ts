@@ -135,6 +135,7 @@ export const categories = [
 
 
 
+
 type ProductSliderItem = {
   id: number;
   brand: string;
@@ -143,10 +144,12 @@ type ProductSliderItem = {
   hoverImage?: string;
   reviews?: number;
   discount?: string;
-  oldPrice?: string;
-  price: string;
+  oldPrice?: number;
+  price: number;
   link: string;
 };
+
+
 
 export const productSliderData: ProductSliderItem[] = [
   {
@@ -156,7 +159,7 @@ export const productSliderData: ProductSliderItem[] = [
     image: "/images/homepageimages/productsliderimages/image1.webp",
     hoverImage: "/images/homepageimages/productsliderimages/image2.webp",
     reviews: 2,
-    price: "99.99",
+    price: 99.99,
     link: "/products/4278-2050kv-sensored-brushless-motor",
   },
   {
@@ -164,8 +167,7 @@ export const productSliderData: ProductSliderItem[] = [
     brand: "RLAARLO",
     name: "160A Sensored Brushless ESC for RC Cars",
     image: "/images/homepageimages/productsliderimages/image3.webp",
-    // Is product ki hover image nahi hai
-    price: "169.99",
+    price: 169.99,
     link: "/products/160a-sensored-brushless-esc",
   },
   {
@@ -173,7 +175,7 @@ export const productSliderData: ProductSliderItem[] = [
     brand: "RLAARLO",
     name: "4274-2050KV Sensorless Brushless Motor RC Cars",
     image: "/images/homepageimages/productsliderimages/image4.webp",
-    price: "99.99",
+    price: 99.99,
     link: "/products/4274-2050kv-sensorless-brushless-motor-rc-cars",
   },
   {
@@ -181,7 +183,7 @@ export const productSliderData: ProductSliderItem[] = [
     brand: "RLAARLO",
     name: "180A Sensorless Brushless ESC RC Cars",
     image: "/images/homepageimages/productsliderimages/image5.webp",
-    price: "159.99",
+    price: 159.99,
     link: "/products/180a-sensorless-brushless-esc",
   },
   {
@@ -189,8 +191,8 @@ export const productSliderData: ProductSliderItem[] = [
     brand: "RLAARLO",
     name: "RC CAR Simulated Climbing Metal Trailer Hitch For JK07PRO",
     image: "/images/homepageimages/productsliderimages/image6.webp",
-    hoverImage:"/images/homepageimages/productsliderimages/image7.webp",
-    price: "29.99",
+    hoverImage: "/images/homepageimages/productsliderimages/image7.webp",
+    price: 29.99,
     link: "/products/rc-car-metal-transmission",
   },
   {
@@ -198,7 +200,7 @@ export const productSliderData: ProductSliderItem[] = [
     brand: "RLAARLO",
     name: "Aluminum Brake Disc and Calliper Set For 1/10 RC Rally Car",
     image: "/images/homepageimages/productsliderimages/image8.webp",
-    price: "189.99",
+    price: 189.99,
     link: "/collections/rc-parts",
   },
   {
@@ -206,14 +208,15 @@ export const productSliderData: ProductSliderItem[] = [
     brand: "RLAARLO",
     name: "Aluminum Rear Steering Hub For RZ001 and XTS-F10",
     image: "/images/homepageimages/productsliderimages/image9.webp",
-    price: "39.99",
+    price: 39.99,
     link: "/collections/rc-parts",
-  },{
+  },
+  {
     id: 8,
     brand: "RLAARLO",
     name: "RC Car Upgrade Parts Set",
     image: "/images/homepageimages/productsliderimages/image9.webp",
-    price: "39.99",
+    price: 39.99,
     link: "/collections/rc-parts",
   },
 ];

@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import type { MouseEvent } from "react";
 
 import { productSliderData } from "@/constant/Home-Data";
-import ProductCard from "@/components/";
+import ProductCard from "./ProductCard";
 
 export default function ProductSlider() {
   const sliderRef = useRef<HTMLDivElement>(null);
