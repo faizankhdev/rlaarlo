@@ -11,56 +11,12 @@ import {
   DrawerContent,
 } from "@/components/ui/drawer";
 
+import { recommendedProducts } from "@/constant/drawer-Data";
+
 type CartDrawerProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
-
-const recommendedProducts = [
-  {
-    name: "1/8 4WD Buggy Dragon Scale Knight | DSK KIT",
-    image: "/images/drawerimages/image1.webp",
-    price: "499.99",
-    oldPrice: "549.99",
-  },
-  {
-    name: "1/8 4WD Buggy Dragon Scale Knight | DSK Roller",
-    image: "/images/drawerimages/image2.webp",
-    price: "399.99",
-    oldPrice: "449.99",
-  },
-  {
-    name: "1/8 4WD Brushless RTR Buggy Dragon Scale Knight",
-    image: "/images/drawerimages/image3.webp",
-    price: "499.99",
-    oldPrice: "549.99",
-  },
-  {
-    name: "1/8 4WD Buggy Dragon Scale Knight | DSK KIT",
-    image: "/images/drawerimages/image4.webp",
-    price: "499.99",
-    oldPrice: "549.99",
-  },
-  {
-    name: "1/8 4WD Buggy Dragon Scale Knight | DSK Roller",
-    image: "/images/drawerimages/image5.webp",
-    price: "399.99",
-    oldPrice: "449.99",
-  },
-  {
-    name: "1/8 4WD Brushless RTR Buggy Dragon Scale Knight",
-    image: "/images/drawerimages/image6.webp",
-    price: "499.99",
-    oldPrice: "549.99",
-  },
-  {
-    name: "1/8 4WD Buggy Dragon Scale Knight | DSK KIT",
-    image: "/images/drawerimages/image7.webp",
-    price: "499.99",
-    oldPrice: "549.99",
-  },
-
-];
 
 export default function CartDrawer({
   open,
@@ -73,52 +29,72 @@ export default function CartDrawer({
       showSwipeHandle={false}
       swipeDirection="right"
     >
-      <DrawerContent className="fixed right-0 top-0 z-100 h-screen w-full max-w-none rounded-none border-l border-gray-300 bg-white p-0 sm:w-[700px]">
-        {/* Close Button */}
-        <DrawerClose className="absolute right-4 top-4 z-20 rounded-full bg-gray-100 p-2 hover:bg-gray-200">
+      <DrawerContent className="fixed right-0 top-0 z-[100] h-[100dvh] w-full max-w-none overflow-hidden rounded-none border-l border-gray-300 bg-white p-0 sm:w-[700px]">
+        <DrawerClose className="absolute right-3 top-3 z-30 rounded-full bg-gray-100 p-2 transition-colors hover:bg-gray-200 sm:right-4 sm:top-4">
           <X size={20} />
         </DrawerClose>
 
-        {/* Drawer Main Layout */}
-        <div className="grid h-full grid-cols-[45%_55%] overflow-hidden">
+        <div className="grid h-full min-h-0 grid-cols-1 grid-rows-[38%_62%] overflow-hidden sm:grid-cols-[45%_55%] sm:grid-rows-1">
 
-          {/* Left Side: Recommended Products */}
-          <div className="flex h-full flex-col overflow-hidden border-r border-gray-300 bg-white">
-            <div className="px-6 pb-6 pt-8">
-              <h2 className="text-[15px] font-bold tracking-[3px] text-black">
+          {/* Cart Section */}
+          <div className="order-1 flex min-h-0 flex-col overflow-hidden bg-[#f8f8f8] sm:order-2">
+            <div className="shrink-0 px-4 pb-4 pt-6 sm:px-7 sm:pb-6 sm:pt-8">
+              <h2 className="border-b border-gray-300 pb-3 text-[12px] font-bold tracking-[2px] text-black sm:pb-4 sm:text-[15px] sm:tracking-[3px]">
+                CART
+              </h2>
+            </div>
+
+            <div className="flex flex-1 flex-col items-center justify-center px-4 pb-5 text-center sm:px-6">
+              <h3 className="text-[16px] font-bold text-[#292929] sm:text-[20px]">
+                Your cart is currently empty
+              </h3>
+
+              <a
+                href="/collections/rc-cars-trucks"
+                className="mt-5 border border-black px-5 py-3 text-center text-[10px] font-bold tracking-[2px] text-black transition-colors hover:bg-black hover:text-white sm:mt-7 sm:px-7 sm:text-[13px] sm:tracking-[3px]"
+              >
+                ALL RC CAR PARTS
+              </a>
+            </div>
+          </div>
+
+          {/* Recommended Products */}
+          <div className="order-2 flex min-h-0 flex-col overflow-hidden border-t border-gray-300 bg-white sm:order-1 sm:border-r sm:border-t-0">
+            <div className="shrink-0 px-4 pb-4 pt-5 sm:px-6 sm:pb-6 sm:pt-8">
+              <h2 className="text-[12px] font-bold tracking-[2px] text-black sm:text-[15px] sm:tracking-[3px]">
                 YOU MAY ALSO LIKE
               </h2>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 pb-6">
-              <div className="flex flex-col gap-8">
+            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-5 sm:px-6 sm:pb-6">
+              <div className="flex flex-col gap-5 sm:gap-8">
                 {recommendedProducts.map((product, index) => (
                   <div
                     key={index}
-                    className="flex gap-3"
+                    className="flex w-full items-start gap-3"
                   >
                     {/* Product Image */}
-                    <div className="relative h-[70px] w-[70px] shrink-0 bg-gray-100">
+                    <div className="relative h-[65px] w-[65px] shrink-0 bg-gray-100 sm:h-[70px] sm:w-[70px]">
                       <Image
                         src={product.image}
                         alt={product.name}
                         fill
-                        sizes="70px"
+                        sizes="(max-width: 640px) 65px, 70px"
                         className="object-contain"
                       />
                     </div>
 
                     {/* Product Details */}
-                    <div className="flex flex-col">
-                      <p className="text-[10px] tracking-wider text-gray-500">
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <p className="text-[9px] tracking-wider text-gray-500 sm:text-[10px]">
                         RLAARLO
                       </p>
 
-                      <h3 className="mt-1 text-[13px] leading-5 text-black">
+                      <h3 className="mt-1 text-[11px] leading-4 text-black sm:text-[13px] sm:leading-5">
                         {product.name}
                       </h3>
 
-                      <div className="mt-3 text-[13px] text-black">
+                      <div className="mt-2 text-[11px] text-black sm:mt-3 sm:text-[13px]">
                         <span className="mr-2 text-gray-500 line-through">
                           ${product.oldPrice} USD
                         </span>
@@ -128,7 +104,10 @@ export default function CartDrawer({
                         </p>
                       </div>
 
-                      <button className="mt-4 w-fit border-b border-black pb-1 text-[10px] font-bold tracking-[2px] text-black">
+                      <button
+                        type="button"
+                        className="mt-3 w-fit border-b border-black pb-1 text-[9px] font-bold tracking-[1.5px] text-black sm:mt-4 sm:text-[10px] sm:tracking-[2px]"
+                      >
                         ADD TO CART →
                       </button>
                     </div>
@@ -138,28 +117,6 @@ export default function CartDrawer({
             </div>
           </div>
 
-          {/* Right Side: Cart */}
-          <div className="flex h-full flex-col  bg-[#f8f8f8]">
-            <div className="px-7 pb-6 pt-8">
-              <h2 className="border-b border-gray-300 pb-4 text-[15px] font-bold tracking-[3px] text-black">
-                CART
-              </h2>
-            </div>
-
-            {/* Empty Cart */}
-            <div className="flex flex-1 flex-col items-center px-6 text-center">
-              <h3 className="text-[20px] font-bold text-[#292929]">
-                Your cart is currently empty
-              </h3>
-
-              <a
-                href="/collections/rc-cars-trucks"
-                className="mt-7 border border-black px-7 py-3 text-[13px] font-bold tracking-[3px] text-black transition-colors hover:bg-black hover:text-white"
-              >
-                ALL RC CAR PARTS
-              </a>
-            </div>
-          </div>
         </div>
       </DrawerContent>
     </Drawer>

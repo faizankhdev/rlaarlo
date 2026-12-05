@@ -24,8 +24,6 @@ import ProductCard, {
   type ProductCardItem,
 } from "@/components/products/ProductCard";
 
-// ================= GRID ICON =================
-
 function GridIcon({ columns }: { columns: number }) {
   return (
     <span
@@ -40,8 +38,6 @@ function GridIcon({ columns }: { columns: number }) {
     </span>
   );
 }
-
-// ================= ARTICLE CARD =================
 
 function ArticleCard({
   article,
@@ -83,8 +79,6 @@ function ArticleCard({
   );
 }
 
-// ================= MAIN PAGE =================
-
 export default function RCPartsPage() {
   const [availability, setAvailability] = useState<
     "all" | "available" | "sold"
@@ -107,8 +101,6 @@ export default function RCPartsPage() {
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // ================= CATEGORIES =================
-
   const categories = [
     "Electronics",
     "Metal Parts",
@@ -119,8 +111,6 @@ export default function RCPartsPage() {
     "Chassis",
   ];
 
-  // ================= PRODUCT COUNTS =================
-
   const inStockCount = rcPartsProducts.filter(
     (item) => item.available === true
   ).length;
@@ -129,15 +119,11 @@ export default function RCPartsPage() {
     (item) => item.available === false
   ).length;
 
-  // ================= ADD TO CART =================
-
   const handleAddToCart = (product: ProductCardItem) => {
     setAddedItems((prev) =>
       prev.includes(product.id) ? prev : [...prev, product.id]
     );
   };
-
-  // ================= CATEGORY FILTER =================
 
   const toggleCategory = (category: string) => {
     setSelectedCategories((prev) =>
@@ -147,8 +133,6 @@ export default function RCPartsPage() {
     );
   };
 
-  // ================= CLEAR FILTERS =================
-
   const clearFilters = () => {
     setAvailability("all");
     setSelectedCategories([]);
@@ -156,8 +140,6 @@ export default function RCPartsPage() {
     setMaxPrice(1000);
     setSortBy("featured");
   };
-
-  // ================= FILTER PRODUCTS =================
 
   const filteredProducts = useMemo(() => {
     let products = [...rcPartsProducts] as RCPart[];
@@ -201,16 +183,12 @@ export default function RCPartsPage() {
     sortBy,
   ]);
 
-  // ================= GRID CLASSES =================
-
   const gridClass =
     gridColumns === 2
       ? "grid-cols-2 sm:grid-cols-2"
       : gridColumns === 3
         ? "grid-cols-2 sm:grid-cols-3"
         : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4";
-
-  // ================= ACTIVE FILTER COUNT =================
 
   const activeFiltersCount =
     (availability !== "all" ? 1 : 0) +
@@ -219,8 +197,6 @@ export default function RCPartsPage() {
 
   return (
     <main className="w-full overflow-hidden bg-[#f7f7f7] pt-28 text-[#292929] sm:pt-32 md:pt-35 lg:pt-40">
-
-      {/* ================= PAGE HEADING ================= */}
 
       <section className="px-3 pb-5 sm:px-4 md:px-7">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
@@ -241,8 +217,6 @@ export default function RCPartsPage() {
           )}
         </div>
       </section>
-
-      {/* ================= MOBILE FILTER OVERLAY ================= */}
 
       {mobileFiltersOpen && (
         <div
@@ -268,8 +242,6 @@ export default function RCPartsPage() {
               </button>
             </div>
 
-            {/* MOBILE SORT */}
-
             <div className="mb-5 border-b border-[#292929] pb-5">
               <label className="mb-3 block text-sm font-medium">
                 Sort by
@@ -293,8 +265,6 @@ export default function RCPartsPage() {
                 />
               </div>
             </div>
-
-            {/* MOBILE AVAILABILITY */}
 
             <div className="border-b border-[#292929] pb-5">
               <button
@@ -351,8 +321,6 @@ export default function RCPartsPage() {
                 </div>
               )}
             </div>
-
-            {/* MOBILE PRICE */}
 
             <div className="border-b border-[#292929] py-4">
               <button
@@ -427,8 +395,6 @@ export default function RCPartsPage() {
               )}
             </div>
 
-            {/* MOBILE CATEGORY */}
-
             <div className="border-b border-[#292929]">
               <button
                 type="button"
@@ -495,14 +461,9 @@ export default function RCPartsPage() {
         </div>
       )}
 
-      {/* ================= SIDEBAR AND PRODUCTS ================= */}
-
       <section className="flex flex-col items-start gap-4 px-2 pb-12 sm:px-3 md:flex-row md:gap-7 md:px-6 md:pb-16">
 
-        {/* ================= DESKTOP SIDEBAR ================= */}
-
         <aside className="hidden w-60 shrink-0 border-r border-[#dedede] pr-6 md:block">
-
           <div className="border-b border-[#292929] pb-5">
             <button
               type="button"
@@ -682,12 +643,7 @@ export default function RCPartsPage() {
           </button>
         </aside>
 
-        {/* ================= PRODUCT LISTING ================= */}
-
         <div className="w-full min-w-0 flex-1">
-
-          {/* ================= MOBILE FILTER AND SORT ================= */}
-
           <div className="mb-5 md:hidden">
             <button
               type="button"
@@ -702,8 +658,6 @@ export default function RCPartsPage() {
               {filteredProducts.length} products
             </p>
           </div>
-
-          {/* ================= DESKTOP SORT AND GRID ================= */}
 
           <div className="mb-5 hidden md:block">
             <div className="flex items-center justify-between gap-3">
@@ -756,24 +710,24 @@ export default function RCPartsPage() {
             </p>
           </div>
 
-          {/* ================= PRODUCT GRID ================= */}
-
           <div
             className={`grid ${gridClass} gap-x-2 gap-y-5 sm:gap-x-3 sm:gap-y-7 md:gap-x-5 md:gap-y-9`}
           >
             {filteredProducts.map((product) => (
-              <ProductCard
+              <div
                 key={product.id}
-                product={product}
-                variant="catalog"
-                onQuickView={(item) => setQuickView(item)}
-                onAddToCart={handleAddToCart}
-                isAdded={addedItems.includes(product.id)}
-              />
+                className="[&_.quick-view-button]:max-md:hidden [&_.add-to-cart-button]:max-md:hidden"
+              >
+                <ProductCard
+                  product={product}
+                  variant="catalog"
+                  onQuickView={(item) => setQuickView(item)}
+                  onAddToCart={handleAddToCart}
+                  isAdded={addedItems.includes(product.id)}
+                />
+              </div>
             ))}
           </div>
-
-          {/* ================= NO PRODUCTS ================= */}
 
           {filteredProducts.length === 0 && (
             <div className="py-16 text-center">
@@ -788,8 +742,6 @@ export default function RCPartsPage() {
         </div>
       </section>
 
-      {/* ================= YOU MAY ALSO LIKE ================= */}
-
       <section className="px-2 pb-10 pt-7 sm:px-4 sm:pb-12 sm:pt-8 md:px-7">
         <h2 className="mb-6 text-center text-xl font-semibold sm:mb-8 sm:text-2xl md:text-3xl">
           You May Also Like
@@ -797,19 +749,21 @@ export default function RCPartsPage() {
 
         <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4 md:gap-7">
           {recommendedProducts.map((product) => (
-            <ProductCard
+            <div
               key={product.id}
-              product={product}
-              variant="catalog"
-              onQuickView={(item) => setQuickView(item)}
-              onAddToCart={handleAddToCart}
-              isAdded={addedItems.includes(product.id)}
-            />
+              className="[&_.quick-view-button]:max-md:hidden [&_.add-to-cart-button]:max-md:hidden"
+            >
+              <ProductCard
+                product={product}
+                variant="catalog"
+                onQuickView={(item) => setQuickView(item)}
+                onAddToCart={handleAddToCart}
+                isAdded={addedItems.includes(product.id)}
+              />
+            </div>
           ))}
         </div>
       </section>
-
-      {/* ================= ARTICLES ================= */}
 
       <section className="px-2 pb-12 pt-5 sm:px-4 sm:pb-16 md:px-7">
         <h2 className="mb-6 text-center text-lg font-semibold uppercase tracking-wide sm:mb-8 sm:text-xl md:text-3xl">
@@ -822,8 +776,6 @@ export default function RCPartsPage() {
           ))}
         </div>
       </section>
-
-      {/* ================= QUICK VIEW MODAL ================= */}
 
       {quickView && (
         <div
@@ -866,6 +818,7 @@ export default function RCPartsPage() {
                 <span className="text-yellow-400">
                   {"★".repeat(quickView.rating || 0)}
                 </span>
+
                 <span className="text-xs text-gray-500">
                   ({quickView.reviews || 0} reviews)
                 </span>
@@ -893,6 +846,7 @@ export default function RCPartsPage() {
                 className="mt-5 flex w-full items-center justify-center gap-2 bg-black py-3 text-xs font-semibold tracking-widest text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:bg-gray-400 sm:mt-7"
               >
                 <ShoppingCart size={16} />
+
                 {quickView.available === false
                   ? "SOLD OUT"
                   : "ADD TO CART"}

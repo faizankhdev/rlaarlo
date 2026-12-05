@@ -292,9 +292,7 @@ function FilterPanel({
                 step="10"
                 value={minPrice}
                 onChange={(e) =>
-                  setMinPrice(
-                    Math.min(Number(e.target.value), maxPrice)
-                  )
+                  setMinPrice(Math.min(Number(e.target.value), maxPrice))
                 }
                 className="pointer-events-none absolute top-0 h-5 w-full cursor-pointer appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-black"
               />
@@ -306,9 +304,7 @@ function FilterPanel({
                 step="10"
                 value={maxPrice}
                 onChange={(e) =>
-                  setMaxPrice(
-                    Math.max(Number(e.target.value), minPrice)
-                  )
+                  setMaxPrice(Math.max(Number(e.target.value), minPrice))
                 }
                 className="pointer-events-none absolute top-0 h-5 w-full cursor-pointer appearance-none bg-transparent [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-black"
               />
@@ -471,7 +467,6 @@ export default function AllVehiclesPage() {
     (item) => item.available === false
   ).length;
 
-  // Accepts either a product ID or a complete product object.
   const handleAddToCart = (item: number | ProductCardItem) => {
     const id = typeof item === "number" ? item : item.id;
 
@@ -736,16 +731,20 @@ export default function AllVehiclesPage() {
             className={`grid ${gridClass} gap-x-2 gap-y-5 sm:gap-x-3 sm:gap-y-7 md:gap-x-5 md:gap-y-9`}
           >
             {filteredProducts.map((product) => (
-              <ProductCard
+              <div
                 key={product.id}
-                product={product}
-                variant="catalog"
-                onQuickView={(item) =>
-                  setQuickView(item as Product)
-                }
-                onAddToCart={handleAddToCart}
-                isAdded={addedItems.includes(product.id)}
-              />
+                className="[&_button]:max-md:hidden"
+              >
+                <ProductCard
+                  product={product}
+                  variant="catalog"
+                  onQuickView={(item) =>
+                    setQuickView(item as Product)
+                  }
+                  onAddToCart={handleAddToCart}
+                  isAdded={addedItems.includes(product.id)}
+                />
+              </div>
             ))}
           </div>
 
@@ -770,16 +769,20 @@ export default function AllVehiclesPage() {
 
         <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4 md:gap-7">
           {recommendedProducts.map((product) => (
-            <ProductCard
+            <div
               key={product.id}
-              product={product}
-              variant="catalog"
-              onQuickView={(item) =>
-                setQuickView(item as Product)
-              }
-              onAddToCart={handleAddToCart}
-              isAdded={addedItems.includes(product.id)}
-            />
+              className="[&_button]:max-md:hidden"
+            >
+              <ProductCard
+                product={product}
+                variant="catalog"
+                onQuickView={(item) =>
+                  setQuickView(item as Product)
+                }
+                onAddToCart={handleAddToCart}
+                isAdded={addedItems.includes(product.id)}
+              />
+            </div>
           ))}
         </div>
       </section>
