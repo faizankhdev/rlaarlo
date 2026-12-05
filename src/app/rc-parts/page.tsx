@@ -767,7 +767,7 @@ export default function RCPartsPage() {
                 product={product}
                 variant="catalog"
                 onQuickView={(item) => setQuickView(item)}
-                onAddToCart={handleAddToCart}
+                onAddToCart={(product) => handleAddToCart(product.id)}
                 isAdded={addedItems.includes(product.id)}
               />
             ))}
@@ -802,7 +802,7 @@ export default function RCPartsPage() {
               product={product}
               variant="catalog"
               onQuickView={(item) => setQuickView(item)}
-              onAddToCart={handleAddToCart}
+              onAddToCart={(product) => handleAddToCart(product.id)}
               isAdded={addedItems.includes(product.id)}
             />
           ))}
