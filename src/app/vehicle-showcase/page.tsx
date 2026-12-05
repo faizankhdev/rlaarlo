@@ -919,7 +919,7 @@ export default function VehicleShowcasePage() {
               product={product}
               variant="catalog"
               onQuickView={(item) => setQuickView(item)}
-              onAddToCart={handleAddToCart}
+              onAddToCart={(item) => handleAddToCart(item.id)}
               isAdded={addedItems.includes(product.id)}
             />
           ))}

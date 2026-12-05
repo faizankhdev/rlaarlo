@@ -131,9 +131,9 @@ export default function RCPartsPage() {
 
   // ================= ADD TO CART =================
 
-  const handleAddToCart = (id: number) => {
+  const handleAddToCart = (product: ProductCardItem) => {
     setAddedItems((prev) =>
-      prev.includes(id) ? prev : [...prev, id]
+      prev.includes(product.id) ? prev : [...prev, product.id]
     );
   };
 
@@ -767,7 +767,7 @@ export default function RCPartsPage() {
                 product={product}
                 variant="catalog"
                 onQuickView={(item) => setQuickView(item)}
-                onAddToCart={(product) => handleAddToCart(product.id)}
+                onAddToCart={handleAddToCart}
                 isAdded={addedItems.includes(product.id)}
               />
             ))}
@@ -802,7 +802,7 @@ export default function RCPartsPage() {
               product={product}
               variant="catalog"
               onQuickView={(item) => setQuickView(item)}
-              onAddToCart={(product) => handleAddToCart(product.id)}
+              onAddToCart={handleAddToCart}
               isAdded={addedItems.includes(product.id)}
             />
           ))}
@@ -887,7 +887,7 @@ export default function RCPartsPage() {
                 type="button"
                 disabled={quickView.available === false}
                 onClick={() => {
-                  handleAddToCart(quickView.id);
+                  handleAddToCart(quickView);
                   setQuickView(null);
                 }}
                 className="mt-5 flex w-full items-center justify-center gap-2 bg-black py-3 text-xs font-semibold tracking-widest text-white hover:bg-neutral-700 disabled:cursor-not-allowed disabled:bg-gray-400 sm:mt-7"
