@@ -53,8 +53,39 @@ export default function ProductCard({
 }: ProductCardProps) {
   const detailLink = `/products/${createProductSlug(product.name)}`;
 
-  const isAk962 = variant === "ak962";
-  const isSlider = variant === "slider";
+  const handleAddToCart = () => {
+    try {
+      const cart = JSON.parse(
+        localStorage.getItem("rlaarlo-cart") || "[]"
+      );
+
+      const slug = createProductSlug(product.name);
+
+      const existingIndex = cart.findIndex(
+        (item: ProductCardItem & { quantity: number; slug?: string }) =>
+          (item.slug || createProductSlug(item.name)) === slug
+      );
+
+      if (existingIndex !== -1) {
+        cart[existingIndex].quantity =
+          (cart[existingIndex].quantity || 1) + 1;
+      } else {
+        cart.push({
+          ...product,
+          slug,
+          quantity: 1,
+        });
+      }
+
+      localStorage.setItem("rlaarlo-cart", JSON.stringify(cart));
+
+      window.dispatchEvent(new Event("cart-updated"));
+    } catch (error) {
+      console.error("Unable to add product to cart:", error);
+    }
+
+    onAddToCart?.(product);
+  };
 
   return (
     <div className="group min-w-0">
@@ -107,7 +138,7 @@ export default function ProductCard({
         {showAddToCart && onAddToCart && (
           <button
             type="button"
-            onClick={() => onAddToCart(product)}
+            onClick={handleAddToCart}
             className={`absolute bottom-2 left-2 right-2 z-20 hidden h-9 cursor-pointer items-center justify-center gap-2 text-[10px] font-bold tracking-[1px] transition-all sm:flex sm:bottom-3 sm:left-3 sm:right-3 sm:h-10 sm:text-xs sm:tracking-[2px] ${
               isAdded
                 ? "bg-[#d8f504] text-black"

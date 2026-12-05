@@ -75,7 +75,7 @@ export default function NewsSection() {
         ))}
       </div>
       <div className="flex mt-10 justify-center">
-        <button className="w-60 text-[rgb(216,245,4)] tracking-widest text-xl bg-[#242222] h-10">View ALL</button>
+        <a href="/rc-cars"><button className="w-60 text-[rgb(216,245,4)] tracking-widest text-xl bg-[#242222] h-10">View ALL</button></a>
       </div>
     </section>
   );

@@ -73,7 +73,7 @@ const scales = ["1/7", "1/8", "1/10", "1/12", "1/14", "1/16"];
 function GridIcon({ columns }: { columns: number }) {
   return (
     <span
-      className="grid h-[17px] w-[22px] gap-[2px]"
+      className="grid h-4.25 w-5.5 gap-0.5"
       style={{
         gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
       }}
@@ -275,10 +275,10 @@ function FilterPanel({
             </p>
 
             <div className="relative mb-4 h-5">
-              <div className="absolute left-0 right-0 top-2 h-[2px] bg-gray-300" />
+              <div className="absolute left-0 right-0 top-2 h-0.5 bg-gray-300" />
 
               <div
-                className="absolute top-2 h-[2px] bg-black"
+                className="absolute top-2 h-0.5 bg-black"
                 style={{
                   left: `${(minPrice / 600) * 100}%`,
                   right: `${100 - (maxPrice / 600) * 100}%`,
