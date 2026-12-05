@@ -98,7 +98,7 @@ export default function ProductCard({
             type="button"
             aria-label={`Quick view ${product.name}`}
             onClick={() => onQuickView(product)}
-            className="absolute right-2 top-2 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 opacity-100 shadow-md transition-all hover:bg-gray-100 sm:right-3 sm:top-3 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100"
+            className="absolute right-2 top-2 z-20 hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 shadow-md transition-all hover:bg-gray-100 sm:flex sm:right-3 sm:top-3 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100"
           >
             <Search size={19} strokeWidth={1.5} />
           </button>
@@ -108,11 +108,11 @@ export default function ProductCard({
           <button
             type="button"
             onClick={() => onAddToCart(product)}
-            className={`absolute bottom-2 left-2 right-2 z-20 flex h-9 cursor-pointer items-center justify-center gap-2 text-[10px] font-bold tracking-[1px] transition-all sm:bottom-3 sm:left-3 sm:right-3 sm:h-10 sm:text-xs sm:tracking-[2px] ${
+            className={`absolute bottom-2 left-2 right-2 z-20 hidden h-9 cursor-pointer items-center justify-center gap-2 text-[10px] font-bold tracking-[1px] transition-all sm:flex sm:bottom-3 sm:left-3 sm:right-3 sm:h-10 sm:text-xs sm:tracking-[2px] ${
               isAdded
                 ? "bg-[#d8f504] text-black"
                 : "bg-[#29252d] text-[#d7ff00] hover:bg-[#4b4552]"
-            } opacity-100 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100`}
+            } sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100`}
           >
             {isAdded ? (
               <>
