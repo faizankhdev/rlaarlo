@@ -20,59 +20,42 @@ import ProductCard, {
   type ProductCardItem,
 } from "@/components/products/ProductCard";
 
-// ================= PRODUCT TYPE =================
-
 type Product = ProductCardItem & {
   scale?: string;
   vehicleType?: string;
+  available?: boolean;
 };
-
-// ================= FILTER TYPES =================
 
 type Availability = "all" | "available" | "sold";
 
 type FilterPanelProps = {
   availability: Availability;
   setAvailability: (value: Availability) => void;
-
   selectedScales: string[];
   toggleScale: (scale: string) => void;
-
   selectedTypes: string[];
   toggleType: (type: string) => void;
-
   minPrice: number;
   setMinPrice: (value: number) => void;
-
   maxPrice: number;
   setMaxPrice: (value: number) => void;
-
   sortBy: string;
   setSortBy: (value: string) => void;
-
   availabilityOpen: boolean;
   setAvailabilityOpen: (value: boolean) => void;
-
   priceOpen: boolean;
   setPriceOpen: (value: boolean) => void;
-
   scaleOpen: boolean;
   setScaleOpen: (value: boolean) => void;
-
   vehicleTypeOpen: boolean;
   setVehicleTypeOpen: (value: boolean) => void;
-
   inStockCount: number;
   outOfStockCount: number;
-
   clearFilters: () => void;
   filteredCount: number;
-
   mobile?: boolean;
   onClose?: () => void;
 };
-
-// ================= FILTER DATA =================
 
 const vehicleTypes = [
   "Car",
@@ -86,8 +69,6 @@ const vehicleTypes = [
 ];
 
 const scales = ["1/7", "1/8", "1/10", "1/12", "1/14", "1/16"];
-
-// ================= GRID ICON =================
 
 function GridIcon({ columns }: { columns: number }) {
   return (
@@ -103,8 +84,6 @@ function GridIcon({ columns }: { columns: number }) {
     </span>
   );
 }
-
-// ================= ARTICLE CARD =================
 
 function ArticleCard({
   article,
@@ -146,8 +125,6 @@ function ArticleCard({
   );
 }
 
-// ================= FILTER PANEL =================
-
 function FilterPanel({
   availability,
   setAvailability,
@@ -178,8 +155,6 @@ function FilterPanel({
 }: FilterPanelProps) {
   return (
     <div>
-      {/* MOBILE SORT */}
-
       {mobile && (
         <div className="mb-5 border-b border-[#dedede] pb-5">
           <label className="mb-3 block text-sm font-medium">
@@ -205,8 +180,6 @@ function FilterPanel({
           </div>
         </div>
       )}
-
-      {/* AVAILABILITY */}
 
       <div className="border-b border-[#292929] pb-5">
         <button
@@ -278,8 +251,6 @@ function FilterPanel({
           </div>
         )}
       </div>
-
-      {/* PRICE */}
 
       <div className="border-b border-[#292929] py-4">
         <button
@@ -355,8 +326,6 @@ function FilterPanel({
         )}
       </div>
 
-      {/* SCALE */}
-
       <div className="border-b border-[#292929]">
         <button
           type="button"
@@ -393,8 +362,6 @@ function FilterPanel({
           </div>
         )}
       </div>
-
-      {/* VEHICLE TYPE */}
 
       <div className="border-b border-[#292929]">
         <button
@@ -443,8 +410,6 @@ function FilterPanel({
         )}
       </div>
 
-      {/* CLEAR FILTERS */}
-
       <button
         type="button"
         onClick={clearFilters}
@@ -452,8 +417,6 @@ function FilterPanel({
       >
         Clear all filters
       </button>
-
-      {/* MOBILE BUTTONS */}
 
       {mobile && (
         <div className="mt-6 flex gap-3">
@@ -478,8 +441,6 @@ function FilterPanel({
   );
 }
 
-// ================= MAIN PAGE =================
-
 export default function AllVehiclesPage() {
   const [availability, setAvailability] = useState<Availability>("all");
 
@@ -502,8 +463,6 @@ export default function AllVehiclesPage() {
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // ================= PRODUCT COUNTS =================
-
   const inStockCount = vehicleProducts.filter(
     (item) => item.available === true
   ).length;
@@ -512,15 +471,14 @@ export default function AllVehiclesPage() {
     (item) => item.available === false
   ).length;
 
-  // ================= ADD TO CART =================
+  // Accepts either a product ID or a complete product object.
+  const handleAddToCart = (item: number | ProductCardItem) => {
+    const id = typeof item === "number" ? item : item.id;
 
-  const handleAddToCart = (id: number) => {
     setAddedItems((prev) =>
       prev.includes(id) ? prev : [...prev, id]
     );
   };
-
-  // ================= TOGGLE SCALE =================
 
   const toggleScale = (scale: string) => {
     setSelectedScales((prev) =>
@@ -530,8 +488,6 @@ export default function AllVehiclesPage() {
     );
   };
 
-  // ================= TOGGLE VEHICLE TYPE =================
-
   const toggleType = (type: string) => {
     setSelectedTypes((prev) =>
       prev.includes(type)
@@ -539,8 +495,6 @@ export default function AllVehiclesPage() {
         : [...prev, type]
     );
   };
-
-  // ================= CLEAR FILTERS =================
 
   const clearFilters = () => {
     setAvailability("all");
@@ -550,8 +504,6 @@ export default function AllVehiclesPage() {
     setMaxPrice(600);
     setSortBy("featured");
   };
-
-  // ================= FILTER PRODUCTS =================
 
   const filteredProducts = useMemo(() => {
     let products = [...vehicleProducts] as Product[];
@@ -612,8 +564,6 @@ export default function AllVehiclesPage() {
     sortBy,
   ]);
 
-  // ================= GRID CLASSES =================
-
   const gridClass =
     gridColumns === 2
       ? "grid-cols-2 sm:grid-cols-2"
@@ -621,15 +571,11 @@ export default function AllVehiclesPage() {
         ? "grid-cols-2 sm:grid-cols-3"
         : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4";
 
-  // ================= ACTIVE FILTER COUNT =================
-
   const activeFiltersCount =
     (availability !== "all" ? 1 : 0) +
     selectedScales.length +
     selectedTypes.length +
     (minPrice > 0 || maxPrice < 600 ? 1 : 0);
-
-  // ================= FILTER PANEL PROPS =================
 
   const filterPanelProps: FilterPanelProps = {
     availability,
@@ -660,9 +606,6 @@ export default function AllVehiclesPage() {
 
   return (
     <main className="w-full overflow-hidden bg-[#f7f7f7] pt-28 text-[#292929] sm:pt-32 md:pt-35 lg:pt-40">
-
-      {/* ================= PAGE HEADING ================= */}
-
       <section className="px-3 pb-5 sm:px-4 md:px-7">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
           All RC Vehicles
@@ -682,8 +625,6 @@ export default function AllVehiclesPage() {
           )}
         </div>
       </section>
-
-      {/* ================= MOBILE FILTER OVERLAY ================= */}
 
       {mobileFiltersOpen && (
         <div
@@ -718,22 +659,12 @@ export default function AllVehiclesPage() {
         </div>
       )}
 
-      {/* ================= SIDEBAR AND PRODUCTS ================= */}
-
       <section className="flex flex-col items-start gap-4 px-2 pb-12 sm:px-3 md:flex-row md:gap-7 md:px-6 md:pb-16">
-
-        {/* ================= DESKTOP SIDEBAR ================= */}
-
         <aside className="hidden w-60 shrink-0 border-r border-[#dedede] pr-6 md:block">
           <FilterPanel {...filterPanelProps} />
         </aside>
 
-        {/* ================= PRODUCT LISTING ================= */}
-
         <div className="w-full min-w-0 flex-1">
-
-          {/* ================= MOBILE FILTER AND SORT ================= */}
-
           <div className="mb-5 md:hidden">
             <button
               type="button"
@@ -749,13 +680,8 @@ export default function AllVehiclesPage() {
             </p>
           </div>
 
-          {/* ================= DESKTOP SORT AND GRID ================= */}
-
           <div className="mb-5 hidden md:block">
             <div className="flex items-center justify-between gap-3">
-
-              {/* SORT */}
-
               <div className="relative">
                 <select
                   value={sortBy}
@@ -774,8 +700,6 @@ export default function AllVehiclesPage() {
                   className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2"
                 />
               </div>
-
-              {/* GRID BUTTONS */}
 
               <div className="flex items-center gap-4 text-[#292929]">
                 {[2, 3, 4].map((columns) => (
@@ -808,8 +732,6 @@ export default function AllVehiclesPage() {
             </p>
           </div>
 
-          {/* ================= PRODUCT GRID ================= */}
-
           <div
             className={`grid ${gridClass} gap-x-2 gap-y-5 sm:gap-x-3 sm:gap-y-7 md:gap-x-5 md:gap-y-9`}
           >
@@ -827,8 +749,6 @@ export default function AllVehiclesPage() {
             ))}
           </div>
 
-          {/* ================= NO PRODUCTS ================= */}
-
           {filteredProducts.length === 0 && (
             <div className="py-16 text-center">
               <h3 className="text-lg font-medium">
@@ -842,8 +762,6 @@ export default function AllVehiclesPage() {
           )}
         </div>
       </section>
-
-      {/* ================= YOU MAY ALSO LIKE ================= */}
 
       <section className="px-2 pb-10 pt-7 sm:px-4 sm:pb-12 sm:pt-8 md:px-7">
         <h2 className="mb-6 text-center text-xl font-semibold sm:mb-8 sm:text-2xl md:text-3xl">
@@ -866,8 +784,6 @@ export default function AllVehiclesPage() {
         </div>
       </section>
 
-      {/* ================= ARTICLES ================= */}
-
       <section className="px-2 pb-12 pt-5 sm:px-4 sm:pb-16 md:px-7">
         <h2 className="mb-6 text-center text-lg font-semibold uppercase tracking-wide sm:mb-8 sm:text-xl md:text-3xl">
           Check Out Rlaarlo More Article
@@ -883,8 +799,6 @@ export default function AllVehiclesPage() {
         </div>
       </section>
 
-      {/* ================= QUICK VIEW MODAL ================= */}
-
       {quickView && (
         <div
           className="fixed inset-0 z-[110] flex cursor-pointer items-center justify-center overflow-y-auto bg-black/60 p-3 sm:p-4"
@@ -894,8 +808,6 @@ export default function AllVehiclesPage() {
             className="relative my-auto grid w-full max-w-3xl cursor-default grid-cols-1 gap-4 rounded-lg bg-white p-4 sm:gap-6 sm:p-5 md:grid-cols-2 md:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* CLOSE BUTTON */}
-
             <button
               type="button"
               onClick={() => setQuickView(null)}
@@ -904,8 +816,6 @@ export default function AllVehiclesPage() {
             >
               <X size={21} />
             </button>
-
-            {/* PRODUCT IMAGE */}
 
             <div className="relative mx-auto aspect-square w-full max-w-72 overflow-hidden rounded-md bg-[#f7f7f7] md:max-w-none">
               <Image
@@ -916,8 +826,6 @@ export default function AllVehiclesPage() {
                 className="object-contain p-4 sm:p-5"
               />
             </div>
-
-            {/* PRODUCT DETAILS */}
 
             <div className="flex flex-col justify-center pr-1 sm:pr-5">
               <p className="mb-2 text-[10px] tracking-widest text-gray-400 sm:mb-3 sm:text-xs">
@@ -949,8 +857,6 @@ export default function AllVehiclesPage() {
                   </span>
                 )}
               </div>
-
-              {/* ADD TO CART */}
 
               <button
                 type="button"

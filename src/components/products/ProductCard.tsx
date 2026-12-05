@@ -2,11 +2,8 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Search,
-  ShoppingCart,
-  Check,
-} from "lucide-react";
+import Link from "next/link";
+import { Search, ShoppingCart, Check } from "lucide-react";
 
 export type ProductCardItem = {
   id: number;
@@ -21,17 +18,29 @@ export type ProductCardItem = {
   rating?: number;
   available?: boolean;
   link?: string;
+  scale?: string;
+  category?: string;
+  vehicleType?: string;
+  [key: string]: unknown;
 };
 
 type ProductCardProps = {
   product: ProductCardItem;
   variant?: "catalog" | "ak962" | "slider";
   onQuickView?: (product: ProductCardItem) => void;
-  onAddToCart?: (id: number) => void;
+  onAddToCart?: (product: ProductCardItem) => void;
   isAdded?: boolean;
   showQuickView?: boolean;
   showAddToCart?: boolean;
 };
+
+export function createProductSlug(name: string) {
+  return name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export default function ProductCard({
   product,
@@ -39,187 +48,123 @@ export default function ProductCard({
   onQuickView,
   onAddToCart,
   isAdded = false,
-  showQuickView = false,
-  showAddToCart = false,
+  showQuickView = true,
+  showAddToCart = true,
 }: ProductCardProps) {
-  const isSpecial = variant === "ak962" || variant === "slider";
+  const detailLink = `/products/${createProductSlug(product.name)}`;
+
+  const isAk962 = variant === "ak962";
+  const isSlider = variant === "slider";
 
   return (
-    <article className="group min-w-0 cursor-pointer">
-
-      {/* Product Image */}
-      <div
-        className={`relative aspect-square w-full overflow-hidden bg-white ${
-          isSpecial ? "rounded-2xl" : "rounded-md"
-        }`}
-      >
-
-        {/* Discount */}
+    <div className="group min-w-0">
+      <div className="relative aspect-square w-full overflow-hidden bg-white">
         {product.discount && (
-          <span className={`absolute left-2 top-2 z-20 border border-gray-800 bg-white px-2 py-1 text-xs font-semibold text-gray-800 ${
-            variant === "catalog" ? "font-medium" : ""
-          }`}>
+          <span className="absolute left-2 top-2 z-20 border border-gray-800 bg-white px-2 py-1 text-[10px] font-semibold text-gray-800 sm:text-xs">
             {product.discount}
           </span>
         )}
 
-        {/* Main Image */}
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          draggable={false}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className={`object-contain ${
-            variant === "catalog" ? "p-2" : ""
-          } ${
-            product.hoverImage
-              ? "opacity-100 transition-opacity duration-700 group-hover:opacity-0"
-              : "opacity-100"
-          }`}
-        />
-
-        {/* Hover Image */}
-        {product.hoverImage && (
+        <Link
+          href={detailLink}
+          aria-label={`View ${product.name}`}
+          className="absolute inset-0 z-0"
+        >
           <Image
-            src={product.hoverImage}
-            alt={`${product.name} alternate view`}
+            src={product.image}
+            alt={product.name}
             fill
-            draggable={false}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={`object-contain ${
-              variant === "catalog" ? "p-2" : ""
-            } opacity-0 transition-opacity duration-700 group-hover:opacity-100`}
+            className={`object-contain transition-opacity duration-500 ${
+              product.hoverImage
+                ? "opacity-100 group-hover:opacity-0"
+                : "opacity-100"
+            }`}
           />
-        )}
 
-        {/* Search Icon */}
-        {(onQuickView || showQuickView) && (
+          {product.hoverImage && (
+            <Image
+              src={product.hoverImage}
+              alt={`${product.name} alternate view`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            />
+          )}
+        </Link>
+
+        {showQuickView && onQuickView && (
           <button
             type="button"
-            onClick={() => onQuickView?.(product)}
             aria-label={`Quick view ${product.name}`}
-            className={`absolute right-3 top-3 z-30 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white text-black shadow-md transition-all duration-300 hover:bg-black hover:text-white ${
-              isSpecial
-                ? "opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
-                : "opacity-100 md:-translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100"
-            }`}
+            onClick={() => onQuickView(product)}
+            className="absolute right-2 top-2 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-gray-800 opacity-100 shadow-md transition-all hover:bg-gray-100 sm:right-3 sm:top-3 sm:h-11 sm:w-11 sm:opacity-0 sm:group-hover:opacity-100"
           >
-            <Search size={18} strokeWidth={1.6} />
+            <Search size={19} strokeWidth={1.5} />
           </button>
         )}
 
-        {/* Add To Cart */}
-        {(onAddToCart || showAddToCart) && (
-          <div
-            className={`absolute bottom-0 left-0 right-0 z-30 p-2 transition-all duration-500 ${
-              isSpecial
-                ? "bottom-3 left-3 right-3 p-0 opacity-0 group-hover:opacity-100"
-                : "translate-y-0 opacity-100 md:translate-y-full md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100"
-            }`}
+        {showAddToCart && onAddToCart && (
+          <button
+            type="button"
+            onClick={() => onAddToCart(product)}
+            className={`absolute bottom-2 left-2 right-2 z-20 flex h-9 cursor-pointer items-center justify-center gap-2 text-[10px] font-bold tracking-[1px] transition-all sm:bottom-3 sm:left-3 sm:right-3 sm:h-10 sm:text-xs sm:tracking-[2px] ${
+              isAdded
+                ? "bg-[#d8f504] text-black"
+                : "bg-[#29252d] text-[#d7ff00] hover:bg-[#4b4552]"
+            } opacity-100 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100`}
           >
-            <button
-              type="button"
-              disabled={product.available === false}
-              onClick={() => onAddToCart?.(product.id)}
-              className={`flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed ${
-                product.available === false
-                  ? "bg-gray-300 text-gray-600"
-                  : isAdded
-                    ? "bg-green-600 text-white"
-                    : variant === "ak962" || variant === "slider"
-                      ? "bg-[#29252d] text-[#d7ff00] hover:bg-[#4b4552]"
-                      : "bg-black text-white hover:bg-neutral-700"
-              }`}
-            >
-              {product.available === false ? (
-                "SOLD OUT"
-              ) : isAdded ? (
-                <>
-                  <Check size={14} />
-                  ADDED TO CART
-                </>
-              ) : (
-                <>
-                  <ShoppingCart size={14} />
-                  ADD TO CART
-                </>
-              )}
-            </button>
-          </div>
+            {isAdded ? (
+              <>
+                <Check size={15} />
+                ADDED
+              </>
+            ) : (
+              <>
+                <ShoppingCart size={15} />
+                ADD TO CART
+              </>
+            )}
+          </button>
         )}
-
       </div>
 
-      {/* Product Details */}
-      <div className={isSpecial ? "pt-3" : "pt-2"}>
-
-        <p className={`mb-1 text-xs text-gray-500 ${
-          isSpecial ? "text-[11px] tracking-[1px]" : "uppercase"
-        }`}>
+      <div className="pt-3">
+        <p className="text-[10px] tracking-[1px] text-gray-500 sm:text-[11px]">
           {product.brand || "RLAARLO"}
         </p>
 
-        {/* Product Name */}
-        {product.link ? (
-          <a
-            href={product.link}
-            draggable={false}
-            className="mt-1 inline text-sm leading-relaxed text-gray-800 no-underline [box-decoration-break:clone] [-webkit-box-decoration-break:clone] bg-[linear-gradient(to_right,#292929_0%,#292929_100%)] bg-size-[0%_1px] bg-bottom-left bg-no-repeat transition-[background-size] duration-500 ease-out group-hover:bg-size-[100%_1px] md:text-base"
-          >
-            {product.name}
-          </a>
-        ) : (
-          <h3 className={`cursor-pointer font-medium leading-relaxed group-hover:underline ${
-            variant === "catalog"
-              ? "min-h-10 text-sm"
-              : "text-sm md:text-base"
-          }`}>
-            {product.name}
-          </h3>
-        )}
+        <Link
+          href={detailLink}
+          className="mt-1 inline-block text-sm leading-5 text-gray-800 transition-colors hover:text-gray-500 sm:text-base"
+        >
+          {product.name}
+        </Link>
 
-        {/* Rating */}
-        {(product.rating !== undefined || product.reviews !== undefined) && (
-          <div className={`flex items-center gap-1 ${
-            variant === "catalog" ? "mt-1" : "mt-2"
-          }`}>
-            <span className={`tracking-tight text-yellow-400 ${
-              variant === "catalog" ? "text-sm" : "text-[18px] tracking-[-2px]"
-            }`}>
-              {"★".repeat(product.rating ?? 5)}
+        <div className="mt-2 flex flex-wrap items-center gap-1 text-yellow-400">
+          <span className="text-base tracking-[-2px] sm:text-lg">
+            {"★".repeat(Math.max(0, Math.min(5, product.rating ?? 5)))}
+          </span>
+
+          {product.reviews !== undefined && (
+            <span className="ml-1 text-xs text-gray-600 sm:text-sm">
+              ({product.reviews})
             </span>
+          )}
+        </div>
 
-            {product.reviews !== undefined && (
-              <span className={`text-gray-600 ${
-                variant === "catalog" ? "text-xs" : "ml-1 text-sm"
-              }`}>
-                ({product.reviews})
-              </span>
-            )}
-          </div>
-        )}
-
-        {/* Prices */}
         <div className="mt-2 flex flex-wrap items-center gap-2 text-gray-900">
-
           {product.oldPrice !== undefined && (
-            <span className={`text-gray-400 line-through ${
-              variant === "catalog" ? "text-xs" : "text-sm"
-            }`}>
-              ${product.oldPrice} USD
+            <span className="text-xs text-gray-400 line-through sm:text-sm">
+              ${product.oldPrice.toFixed(2)} USD
             </span>
           )}
 
-          <span className={`font-medium ${
-            variant === "catalog" ? "text-sm font-semibold" : "text-base"
-          }`}>
+          <span className="text-sm font-medium sm:text-base">
             ${product.price.toFixed(2)} USD
           </span>
-
         </div>
-
       </div>
-    </article>
+    </div>
   );
 }

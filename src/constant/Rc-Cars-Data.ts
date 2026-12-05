@@ -1,7 +1,56 @@
 
-const vehicleImages = Array.from({ length: 18 }, (_, index) => 
-  `/images/allvehiclesimages/image${index + 1}.webp`
+const vehicleImages = Array.from(
+  { length: 18 },
+  (_, index) => `/images/allvehiclesimages/image${index + 1}.webp`
 );
+
+type ProductDetails = {
+  description: string;
+  features: string[];
+};
+
+const vehicleDescriptions: Record<string, ProductDetails> = {
+  "RC Cars": {
+    description:
+      "Explore this RLAARLO RC car, designed for RC enthusiasts who enjoy driving and racing. Check the product images and specifications before ordering.",
+    features: [
+      "RC car design for recreational driving",
+      "Product images show the supplied model",
+      "Scale information is listed in product details",
+      "Check the listing for included accessories and specifications",
+    ],
+  },
+  "RC Trucks": {
+    description:
+      "Explore this RLAARLO RC truck, designed for enthusiasts who enjoy vehicle handling and off-road-inspired driving.",
+    features: [
+      "RC truck design for recreational driving",
+      "Product images show the supplied model",
+      "Scale information is listed in product details",
+      "Check the listing for included accessories and specifications",
+    ],
+  },
+  "RC Buggy": {
+    description:
+      "Explore this RLAARLO RC buggy, designed for enthusiasts who enjoy buggy-style driving and control.",
+    features: [
+      "Buggy-style RC vehicle design",
+      "Product images show the supplied model",
+      "Scale information is listed in product details",
+      "Check the listing for included accessories and specifications",
+    ],
+  },
+  "RC Crawler": {
+    description:
+      "Explore this RLAARLO RC crawler, designed for enthusiasts who enjoy controlled driving and crawler-style vehicles.",
+    features: [
+      "Crawler-style RC vehicle design",
+      "Product images show the supplied model",
+      "Scale information is listed in product details",
+      "Check the listing for included accessories and specifications",
+    ],
+  },
+};
 
 export const vehicleProducts = [
   {
@@ -452,8 +501,17 @@ export const vehicleProducts = [
     reviews: 23,
     available: true,
   },
-];
-
+].map((product) => ({
+  ...product,
+  description:
+    vehicleDescriptions[product.category]?.description ||
+    "Explore this RLAARLO RC vehicle.",
+  features:
+    vehicleDescriptions[product.category]?.features || [
+      "Product images show the supplied model",
+      "Check product specifications before ordering",
+    ],
+}));
 
 export const recommendedProducts = [
   {
@@ -462,6 +520,13 @@ export const recommendedProducts = [
     image: "/images/allvehiclesimages/recommend/image1.webp",
     hoverImage: "/images/allvehiclesimages/recommend/image2.webp",
     price: 19.99,
+    description:
+      "Replacement aluminum rear steering hub listed for RZ001 and XTS-F10 RC models.",
+    features: [
+      "Aluminum rear steering hub component",
+      "Listed compatibility: RZ001 and XTS-F10",
+      "Check fitment before ordering",
+    ],
     rating: 5,
     reviews: 52,
   },
@@ -471,6 +536,13 @@ export const recommendedProducts = [
     image: "/images/allvehiclesimages/recommend/image3.webp",
     hoverImage: "/images/allvehiclesimages/recommend/image3.webp",
     price: 17.99,
+    description:
+      "An aluminum brake disc and calliper set listed for 1/10 scale RC rally cars.",
+    features: [
+      "Aluminum brake disc and calliper components",
+      "Listed for 1/10 RC rally cars",
+      "Check fitment before ordering",
+    ],
     rating: 5,
     reviews: 18,
   },
@@ -480,6 +552,13 @@ export const recommendedProducts = [
     image: "/images/allvehiclesimages/recommend/image4.webp",
     hoverImage: "/images/allvehiclesimages/recommend/image5.webp",
     price: 29.99,
+    description:
+      "A simulated metal trailer hitch accessory for RC car builds and scale-style setups.",
+    features: [
+      "Metal trailer hitch accessory",
+      "Simulated scale-style appearance",
+      "Check compatibility with your RC vehicle",
+    ],
     rating: 5,
     reviews: 3,
   },
@@ -489,6 +568,13 @@ export const recommendedProducts = [
     image: "/images/allvehiclesimages/recommend/image6.webp",
     hoverImage: "/images/allvehiclesimages/recommend/image6.webp",
     price: 159.99,
+    description:
+      "A sensorless brushless electronic speed controller listed for RC cars. Confirm compatibility with your motor and battery.",
+    features: [
+      "Sensorless brushless ESC",
+      "180A rating as stated in the product name",
+      "Confirm motor and battery compatibility before use",
+    ],
   },
 ];
 

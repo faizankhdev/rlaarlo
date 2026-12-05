@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/header/Header";
 import { cn } from "@/components/lib/utils";
 import Footer from "@/components/footer/Footer";
+import { Suspense } from "react";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -25,7 +26,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <body className={poppins.className}>
-        <Header/>
+        <Suspense fallback={null}>
+  <Header />
+</Suspense>
         {children}
         <Footer/>
       </body>
